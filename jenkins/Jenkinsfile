@@ -1,0 +1,41 @@
+pipeline {
+  agent any
+
+  environment {
+    DASHBOARD_EVENTS_URL = "http://localhost:4000/api/events"
+  }
+
+  stages {
+    stage('Build') {
+      steps {
+        echo 'Build stage'
+        // Example: post stage update to dashboard
+        // sh """curl -s -X POST -H 'content-type: application/json' -d '{"runId":"RUN_ID","event":{"type":"stage_update","stageKey":"build","status":"running"}}' $DASHBOARD_EVENTS_URL"""
+      }
+    }
+    stage('Test') {
+      steps {
+        echo 'Test stage'
+      }
+    }
+    stage('Dockerize') {
+      steps {
+        echo 'Docker build stage'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        echo 'Deploy to Kubernetes'
+      }
+    }
+  }
+  post {
+    success {
+      echo 'Pipeline succeeded'
+    }
+    failure {
+      echo 'Pipeline failed'
+    }
+  }
+}
+

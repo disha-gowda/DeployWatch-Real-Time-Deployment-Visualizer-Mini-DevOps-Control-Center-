@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-cc-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-cc-backend
+  template:
+    metadata:
+      labels:
+        app: devops-cc-backend
+    spec:
+      containers:
+        - name: backend
+          image: devops-cc-backend:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: FRONTEND_ORIGIN
+              value: "http://devops-cc-frontend"
+
